@@ -1,0 +1,102 @@
+expect piece 0
+expect par18 72
+expect par19 2
+expect par20 5
+expect par3 0
+expect par7 0
+wav Elysium.wav
+wait 25000
+wavstop
+expect peak_db_max -0.5
+shot Elysium.png
+turn PRESET 1
+wait 3000
+expect piece 1
+expect par18 72
+expect par19 2
+expect par20 5
+expect par3 0
+expect par7 0
+wav Lament.wav
+wait 25000
+wavstop
+expect peak_db_max -0.5
+shot Lament.png
+turn PRESET 1
+wait 3000
+expect piece 2
+expect par18 72
+expect par19 2
+expect par20 5
+expect par3 0
+expect par7 0
+wav Seraph.wav
+wait 25000
+wavstop
+expect peak_db_max -0.5
+shot Seraph.png
+turn PRESET 1
+wait 3000
+expect piece 3
+expect par18 72
+expect par19 2
+expect par20 5
+expect par3 0
+expect par7 0
+wav Veil.wav
+wait 25000
+wavstop
+expect peak_db_max -0.5
+shot Veil.png
+turn PRESET 1
+wait 3000
+expect piece 4
+expect par18 72
+expect par19 2
+expect par20 5
+expect par3 0
+expect par7 0
+wav Hollow.wav
+wait 25000
+wavstop
+expect peak_db_max -0.5
+shot Hollow.png
+turn PRESET 1
+wait 3000
+expect piece 5
+expect par18 72
+expect par19 2
+expect par20 5
+expect par3 0
+expect par7 0
+wav Solace.wav
+wait 25000
+wavstop
+expect peak_db_max -0.5
+shot Solace.png
+turn PRESET 1
+wait 3000
+expect piece 6
+expect par18 72
+expect par19 2
+expect par20 5
+expect par3 0
+expect par7 0
+wav Wraith.wav
+wait 25000
+wavstop
+expect peak_db_max -0.5
+shot Wraith.png
+turn PRESET 1
+wait 3000
+expect piece 7
+expect par18 72
+expect par19 2
+expect par20 5
+expect par3 0
+expect par7 0
+wav Restraint.wav
+wait 25000
+wavstop
+expect peak_db_max -0.5
+shot Restraint.png

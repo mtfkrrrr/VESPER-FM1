@@ -1,0 +1,57 @@
+  ok piece == 0
+  ok par18 == 72
+  ok par19 == 2
+  ok par20 == 5
+  ok par3 == 0
+  ok par7 == 0
+  ok peak -8.9 dBFS (max -0.5)
+  ok piece == 1
+  ok par18 == 72
+  ok par19 == 2
+  ok par20 == 5
+  ok par3 == 0
+  ok par7 == 0
+  ok peak -8.9 dBFS (max -0.5)
+  ok piece == 2
+  ok par18 == 72
+  ok par19 == 2
+  ok par20 == 5
+  ok par3 == 0
+  ok par7 == 0
+  ok peak -0.6 dBFS (max -0.5)
+  ok piece == 3
+  ok par18 == 72
+  ok par19 == 2
+  ok par20 == 5
+  ok par3 == 0
+  ok par7 == 0
+  ok peak -0.6 dBFS (max -0.5)
+  ok piece == 4
+  ok par18 == 72
+  ok par19 == 2
+  ok par20 == 5
+  ok par3 == 0
+  ok par7 == 0
+  ok peak -0.6 dBFS (max -0.5)
+  ok piece == 5
+  ok par18 == 72
+  ok par19 == 2
+  ok par20 == 5
+  ok par3 == 0
+  ok par7 == 0
+  ok peak -0.6 dBFS (max -0.5)
+  ok piece == 6
+  ok par18 == 72
+  ok par19 == 2
+  ok par20 == 5
+  ok par3 == 0
+  ok par7 == 0
+  ok peak -0.6 dBFS (max -0.5)
+  ok piece == 7
+  ok par18 == 72
+  ok par19 == 2
+  ok par20 == 5
+  ok par3 == 0
+  ok par7 == 0
+  ok peak -0.6 dBFS (max -0.5)
+host: 221560 ms simulated, 2215 blits, render 0.7% of real time (host CPU)
