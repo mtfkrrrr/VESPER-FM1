@@ -28,7 +28,7 @@ static const en_param_t PARAMS[P_NPARAMS] = {
     {"Echo", 0, 100, 45},     {"Echo time", 0, 5, 3},   {"Reverb", 0, 100, 65},   {"Size", 0, 100, 80},
     {"Bright", 0, 100, 40},   {"Swell", 0, 100, 60},    {"Bell tone", 0, 100, 50}, {"Motion", 0, 100, 50},
     {"Tune", -50, 50, 0},     {"MIDI out", 0, 1, 1},    {"Tempo", 30, 120, 72},   {"Root", 0, 11, 2},
-    {"Mode", 0, EN_NMODES - 1, 1}, {"Bell oct", -2, 2, 0}, {"Pad tone", 0, 1, 0},
+    {"Mode", 0, EN_NMODES - 1, 5}, {"Bell oct", -2, 2, 0}, {"Pad tone", 0, 2, 2},
     {"Bass oct", -1, 1, 0},   {"Glide", 0, 100, 20},    {"Fifth", 0, 100, 35},
     {"Swing", 0, 100, 0},     {"Hats", 0, 100, 50},
 };
@@ -42,14 +42,14 @@ static const struct {
     const char *name;
     int8_t v[P_NPARAMS];
 } PIECES[EN_NPIECES] = {
-    {"Garden",       {60, 65, 45, 40, 40, 35, 25, 35, 45, 3, 65, 80, 40, 60, 50, 50, 0, 1, 72, 2, 1, 0, 0, 0, 20, 35, 0, 50}},
-    {"Departures",   {35, 75, 0, 0, 35, 30, 40, 0, 30, 3, 70, 85, 20, 55, 5, 40, 0, 1, 60, 1, 0, -1, 0, 0, 30, 25, 0, 40}},
-    {"Voices",       {85, 0, 25, 0, 30, 30, 50, 0, 20, 5, 80, 90, 67, 70, 30, 55, 0, 1, 56, 5, 5, 0, 1, -1, 45, 30, 0, 40}},
-    {"Afternoon",    {50, 65, 35, 25, 55, 45, 20, 30, 50, 2, 60, 75, 60, 50, 60, 55, 0, 1, 84, 7, 3, 0, 0, 0, 15, 40, 15, 65}},
-    {"Night Bus",    {45, 55, 55, 60, 45, 50, 15, 55, 55, 1, 55, 70, 35, 40, 75, 70, 0, 1, 96, 9, 5, 0, 0, 0, 10, 45, 30, 70}},
-    {"Shoreline",    {40, 60, 30, 0, 30, 40, 40, 0, 85, 4, 55, 95, 30, 80, 0, 85, 0, 1, 64, 4, 6, 0, 0, 0, 40, 20, 0, 30}},
-    {"Glass",        {35, 80, 30, 20, 60, 55, 25, 25, 45, 2, 65, 80, 55, 45, 90, 50, 0, 1, 76, 3, 7, 1, 0, 1, 10, 30, 10, 85}},
-    {"Tides",        {55, 60, 40, 35, 45, 75, 10, 40, 50, 3, 65, 85, 60, 60, 55, 95, 0, 1, 70, 10, 4, 0, 1, 0, 25, 55, 10, 50}},
+    {"Elysium", {85, 25, 15, 0, 25, 40, 45, 0, 55, 4, 80, 90, 48, 85, 15, 65, 0, 0, 72, 2, 5, 0, 2, -1, 35, 20, 0, 0}},
+    {"Lament", {80, 15, 25, 0, 20, 30, 60, 0, 40, 4, 78, 90, 30, 95, 10, 45, 0, 0, 72, 2, 5, -1, 2, -1, 50, 25, 0, 0}},
+    {"Seraph", {85, 12, 10, 0, 20, 40, 55, 0, 45, 4, 85, 95, 50, 90, 20, 55, 0, 0, 72, 2, 5, 1, 1, -1, 30, 20, 0, 0}},
+    {"Veil", {60, 45, 0, 0, 30, 25, 40, 0, 60, 3, 75, 85, 25, 75, 8, 40, 0, 0, 72, 2, 5, 0, 0, 0, 20, 15, 0, 0}},
+    {"Hollow", {75, 0, 40, 0, 10, 25, 75, 0, 25, 5, 82, 95, 20, 100, 0, 35, 0, 0, 72, 2, 5, 0, 2, -1, 65, 15, 0, 0}},
+    {"Solace", {65, 35, 15, 0, 35, 50, 35, 0, 45, 3, 70, 85, 50, 75, 35, 60, 0, 0, 72, 2, 5, 0, 0, -1, 30, 25, 0, 0}},
+    {"Wraith", {70, 20, 20, 0, 15, 55, 70, 0, 70, 5, 85, 95, 22, 95, 10, 80, 0, 0, 72, 2, 5, 1, 1, -1, 55, 20, 0, 0}},
+    {"Restraint", {75, 8, 0, 0, 10, 15, 80, 0, 25, 4, 75, 90, 35, 100, 10, 25, 0, 0, 72, 2, 5, 0, 2, 0, 45, 10, 0, 0}},
 };
 
 const char *en_piece_name(int i) { return PIECES[(unsigned)i < EN_NPIECES ? i : 0].name; }
@@ -94,7 +94,7 @@ void en_param_text(int i, int v, char *b)
     else if (i == P_MIDI)
         s = ONOFF[v ? 1 : 0];
     else if (i == P_PADTONE)
-        s = v ? "Voices" : "Rhodes";
+        s = v == 2 ? "Strings" : v ? "Voices" : "Rhodes";
     else if (i == P_MODE)
         s = EN_MODE_NAME[(unsigned)v < EN_NMODES ? v : 0];
     else if (i == P_ROOT)
@@ -430,7 +430,7 @@ static void pad_breathe(pad_t *v, int i)        /* a new breath: its length, its
     if (en_playing && v->midi_note)
         midi(0x80, v->midi_note, 0);
     v->note = v->target;
-    v->voices = (uint8_t)(par[P_PADTONE] != 0);
+    v->voices = (uint8_t)par[P_PADTONE];
     v->midi_note = (uint8_t)v->target;
     if (en_playing)
         midi(0x90, v->midi_note, (uint32_t)(50.0f + 40.0f * v->peak));
@@ -445,7 +445,7 @@ static void pad_handoff(void)
     int i;
     for (i = 0; i < EN_NPAD; i++) {
         pad_t *v = &pad[i];
-        if (v->amp > 0.002f && ((float)v->midi_note != v->target || v->voices != (par[P_PADTONE] != 0)))
+        if (v->amp > 0.002f && ((float)v->midi_note != v->target || v->voices != par[P_PADTONE]))
             v->hand = 1;
         else if (!v->hand)
             v->note = v->target;
@@ -1504,6 +1504,20 @@ static void render_pad(uint32_t n)
                 x *= amp;
                 padl[j] += x * gl;
                 padr[j] += x * gr;
+                continue;
+            }
+            if (v->voices == 2) { /* VESPER: detuned additive bowed-string colour */
+                float h = 0.12f + 0.20f * bright * 0.01f;
+                x = 0.34f * (sine(p0) + sine(p1))
+                    + h * (0.45f * sine(2.0f * p0) + 0.35f * sine(3.0f * p1)
+                    + 0.18f * sine(4.0f * p0) + 0.10f * sine(5.0f * p1));
+                p0 += v->inc[0] * 0.998f;
+                p1 += v->inc[1] * 1.002f;
+                if (p0 >= 1.0f) p0 -= 1.0f;
+                if (p1 >= 1.0f) p1 -= 1.0f;
+                amp += (tgt - amp) * 0.01f;
+                padl[j] += x * amp * gl;
+                padr[j] += x * amp * gr;
                 continue;
             }
             /* as Discreet Music's Synthi: a mellow triangle (a sine's neighbour), a little saw in it */
